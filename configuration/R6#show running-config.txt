@@ -1,0 +1,166 @@
+R6#show running-config
+Building configuration...
+
+Current configuration : 1316 bytes
+!
+! Last configuration change at 14:21:21 UTC Mon Dec 21 2026
+!
+version 15.7
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R6
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+no ip icmp rate-limit unreachable
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+no cdp log mismatch duplex
+!
+ip tcp synwait-time 5
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ ip address 129.70.1.69 255.255.255.252
+ duplex auto
+!
+interface Ethernet0/1
+ ip address 129.70.0.1 255.255.255.0
+ ip helper-address 129.70.1.70
+ duplex auto
+!
+interface Ethernet0/2
+ no ip address
+ duplex auto
+!
+interface Ethernet0/3
+ no ip address
+ duplex auto
+!
+router ospf 1
+ router-id 6.6.6.6
+ network 129.70.0.0 0.0.0.255 area 1
+ network 129.70.1.68 0.0.0.3 area 1
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+R6#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      12.0.0.0/8 is variably subnetted, 6 subnets, 4 masks
+O        12.0.0.0/24 [110/30] via 129.70.1.70, 1d00h, Ethernet0/0
+O        12.0.1.0/25 [110/30] via 129.70.1.70, 1d00h, Ethernet0/0
+O        12.0.1.128/28 [110/30] via 129.70.1.70, 1d00h, Ethernet0/0
+O        12.0.1.144/30 [110/20] via 129.70.1.70, 1d00h, Ethernet0/0
+O        12.0.1.148/30 [110/20] via 129.70.1.70, 1d00h, Ethernet0/0
+O        12.0.1.152/30 [110/20] via 129.70.1.70, 1d00h, Ethernet0/0
+      129.70.0.0/16 is variably subnetted, 6 subnets, 4 masks
+C        129.70.0.0/24 is directly connected, Ethernet0/1
+L        129.70.0.1/32 is directly connected, Ethernet0/1
+O        129.70.1.0/26 [110/30] via 129.70.1.70, 1d00h, Ethernet0/0
+O        129.70.1.64/30 [110/20] via 129.70.1.70, 1d00h, Ethernet0/0
+C        129.70.1.68/30 is directly connected, Ethernet0/0
+L        129.70.1.69/32 is directly connected, Ethernet0/0
+R6#

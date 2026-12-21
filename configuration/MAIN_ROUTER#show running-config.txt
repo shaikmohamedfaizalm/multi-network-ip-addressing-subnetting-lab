@@ -1,0 +1,211 @@
+MAIN_ROUTER#show running-config
+Building configuration...
+
+Current configuration : 2225 bytes
+!
+! Last configuration change at 14:15:19 UTC Mon Dec 21 2026
+!
+version 15.7
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname MAIN_ROUTER
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+ip dhcp excluded-address 12.0.1.129
+ip dhcp excluded-address 12.0.1.1
+ip dhcp excluded-address 12.0.0.1
+ip dhcp excluded-address 129.70.1.1
+ip dhcp excluded-address 129.70.0.1
+!
+ip dhcp pool 1ST_FLOOR
+ network 12.0.1.128 255.255.255.240
+ default-router 12.0.1.129
+ dns-server 8.8.8.8
+!
+ip dhcp pool 2ND_FLOOR
+ network 12.0.1.0 255.255.255.128
+ default-router 12.0.1.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool 3RD_FLOOR
+ network 12.0.0.0 255.255.255.0
+ default-router 12.0.0.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool 4TH_FLOOR
+ network 129.70.1.0 255.255.255.192
+ default-router 129.70.1.1
+ dns-server 8.8.8.8
+!
+ip dhcp pool 5TH_FLOOR
+ network 129.70.0.0 255.255.255.0
+ default-router 129.70.0.1
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ ip address 12.0.1.146 255.255.255.252
+ duplex auto
+!
+interface Ethernet0/1
+ ip address 12.0.1.150 255.255.255.252
+ duplex auto
+!
+interface Ethernet0/2
+ ip address 12.0.1.154 255.255.255.252
+ duplex auto
+!
+interface Ethernet0/3
+ ip address 129.70.1.66 255.255.255.252
+ duplex auto
+!
+interface Ethernet1/0
+ ip address 129.70.1.70 255.255.255.252
+ duplex auto
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+ duplex auto
+!
+router ospf 1
+ router-id 4.4.4.4
+ network 12.0.1.144 0.0.0.3 area 1
+ network 12.0.1.148 0.0.0.3 area 1
+ network 12.0.1.152 0.0.0.3 area 1
+ network 129.70.1.64 0.0.0.3 area 1
+ network 129.70.1.68 0.0.0.3 area 1
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+MAIN_ROUTER#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      12.0.0.0/8 is variably subnetted, 9 subnets, 5 masks
+O        12.0.0.0/24 [110/20] via 12.0.1.153, 1d00h, Ethernet0/2
+O        12.0.1.0/25 [110/20] via 12.0.1.149, 1d00h, Ethernet0/1
+O        12.0.1.128/28 [110/20] via 12.0.1.145, 1d00h, Ethernet0/0
+C        12.0.1.144/30 is directly connected, Ethernet0/0
+L        12.0.1.146/32 is directly connected, Ethernet0/0
+C        12.0.1.148/30 is directly connected, Ethernet0/1
+L        12.0.1.150/32 is directly connected, Ethernet0/1
+C        12.0.1.152/30 is directly connected, Ethernet0/2
+L        12.0.1.154/32 is directly connected, Ethernet0/2
+      129.70.0.0/16 is variably subnetted, 6 subnets, 4 masks
+O        129.70.0.0/24 [110/20] via 129.70.1.69, 1d00h, Ethernet1/0
+O        129.70.1.0/26 [110/20] via 129.70.1.65, 1d00h, Ethernet0/3
+C        129.70.1.64/30 is directly connected, Ethernet0/3
+L        129.70.1.66/32 is directly connected, Ethernet0/3
+C        129.70.1.68/30 is directly connected, Ethernet1/0
+L        129.70.1.70/32 is directly connected, Ethernet1/0
+MAIN_ROUTER#
