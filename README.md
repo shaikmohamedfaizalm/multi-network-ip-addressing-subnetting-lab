@@ -117,17 +117,17 @@ IP configuration screenshots are available in the screenshots directory.
 
 ### Network Topology
 
-![Network Topology](topology/network-topology.png)
+![Network Topology](topology/topology.png)
 
 ### Client IP Configuration
 
 | Client | Screenshot |
 |---|---|
-| Win-1 | ![Win-1](screenshots/win1-ip-configuration.png) |
-| Win-2 | ![Win-2](screenshots/win2-ip-configuration.png) |
-| Win-3 | ![Win-3](screenshots/win3-ip-configuration.png) |
-| Win-4 | ![Win-4](screenshots/win4-ip-configuration.png) |
-| Win-5 | ![Win-5](screenshots/win5-ip-configuration.png) |
+| Win-1 | ![Win-1](screenshots/pc_1.png) |
+| Win-2 | ![Win-2](screenshots/pc_2.png) |
+| Win-3 | ![Win-3](screenshots/pc_3.png) |
+| Win-4 | ![Win-4](screenshots/pc_4.png) |
+| Win-5 | ![Win-5](screenshots/pc_5.png) |
 
 ## Technical Observations
 
